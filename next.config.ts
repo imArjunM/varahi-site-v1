@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    // 85 is used for banner artwork, 75 (the default) everywhere else.
+    qualities: [75, 85],
   },
 };
 
