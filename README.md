@@ -4,7 +4,7 @@ Varahi Flowers storefront built with **Next.js 16 (App Router)**. There is **no 
 
 Orders and enquiries go to the business on **WhatsApp** (cart checkout and the enquiry form open a chat with everything typed in). The enquiry form can also open an email to the orders inbox.
 
-## Quick start
+## Quick starts
 
 ```bash
 npm install
