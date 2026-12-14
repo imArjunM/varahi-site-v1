@@ -4,7 +4,7 @@ Varahi Flowers storefront built with **Next.js 16 (App Router)**. There is **no 
 
 Orders and enquiries go to the business on **WhatsApp** (cart checkout and the enquiry form open a chat with everything typed in). The enquiry form can also open an email to the orders inbox.
 
-## Quick starts
+## Quick start
 
 ```bash
 npm install
@@ -103,6 +103,12 @@ Preview them all at **`/toran-options`**. "Try on the website" shows one across 
   - Each element animates once.
   - It is skipped for visitors who prefer reduced motion.
   - With the CPU slowed 4×, scrolling stays at about 55–57 fps.
+
+## Colours, logo and the Columbus section
+
+- **Palette.** The site uses a light palette: ivory pages with soft blush, sage and cream bands, and burgundy, gold and olive as accents. The light-palette rules are grouped under `LIGHT PALETTE` at the end of `app/globals.css`, and the tints are variables at the top (`--blush`, `--sage`, `--cream`, `--sand`).
+- **Logo size.** Set under `LOGO` at the end of `app/globals.css`.
+- **Visit us soon in Columbus.** A highlighted homepage section (`components/ColumbusSection.tsx`) between Daily devotion and the festival calendar. The top bar's "Visit us soon in Columbus" link scrolls to it. "Pre-order for Columbus" opens the enquiry form with Columbus already selected (`/enquiry?location=columbus`), and "Notify me when it opens" starts a WhatsApp chat. When the store opens, update the text and the `STOPS` list in that file.
 
 ## Editing content
 

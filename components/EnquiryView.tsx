@@ -9,16 +9,16 @@ import { CONTACT, LOCATIONS, enquiryTypes, serviceLocations } from "@/lib/data";
 import { checkEnquiry, enquiryEmail, enquiryWhatsApp, type EnquiryForm } from "@/lib/enquiry";
 import { useSound } from "@/lib/sound";
 
-type Props = { initialType: string; festival: string; initialDate: string };
+type Props = { initialType: string; festival: string; initialDate: string; initialLocation?: string };
 
-export function EnquiryView({ initialType, festival, initialDate }: Props) {
+export function EnquiryView({ initialType, festival, initialDate, initialLocation = "" }: Props) {
   const [form, setForm] = useState<EnquiryForm>({
     type: initialType,
     name: "",
     email: "",
     phone: "",
     date: initialDate,
-    location: "",
+    location: initialLocation,
     zip: "",
     quantity: "",
     message: festival ? `Flowers for ${festival}. ` : "",

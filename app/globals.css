@@ -6,11 +6,16 @@
    ========================================================================== */
 
 :root {
-  --ivory: #f7f3eb;
+  --ivory: #fbf8f2;
   --burgundy: #542d35;
   --gold: #b58b55;
   --olive: #34382d;
-  --sand: #e8dcce;
+  --sand: #f1e9de;
+  /* Light palette (Dec 2026): soft tints used for section backgrounds. */
+  --blush: #f8efeb;
+  --sage: #eff1e8;
+  --cream: #f6f0e7;
+  --gold-soft: rgba(181, 139, 85, 0.32);
   --ink: #25231f;
   --soft-ink: #6b655d;
   --line: rgba(84, 45, 53, 0.19);
@@ -308,9 +313,9 @@ h3 em {
 }
 .brand-mark img {
   display: block;
-  height: auto;
+  height: 52px;
   object-fit: contain;
-  width: 200px;
+  width: 156px;
 }
 .brand-mark-light img {
   height: 68px;
@@ -5005,4 +5010,489 @@ body:has(.cart-summary) .floating-enquire {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
+}
+
+
+/* =========================================================================
+   LIGHT PALETTE
+   The large dark bands (top bar, banner surround, ticker, Daily devotion,
+   Instagram, shop banner, enquiry card, footer) become soft light tints with
+   burgundy / olive text, so the page feels open rather than crowded.
+   Burgundy stays as the accent: buttons, headings and small details.
+   ========================================================================= */
+
+/* Top bar */
+.announcement {
+  background: var(--blush);
+  border-bottom: 1px solid var(--line);
+  color: var(--burgundy);
+}
+.announcement::after {
+  opacity: 0.55;
+}
+.announcement a {
+  color: var(--burgundy);
+  font-weight: 500;
+}
+.announcement a:hover {
+  color: var(--gold);
+}
+
+/* Banner board surround (the ads themselves keep their own colours) */
+.banner-board {
+  background: linear-gradient(180deg, var(--cream), var(--ivory));
+}
+.banner-board::before {
+  opacity: 0.07;
+}
+.banner-frame {
+  background: var(--sand);
+  box-shadow:
+    0 0 0 1px rgba(181, 139, 85, 0.55),
+    0 0 0 7px var(--ivory),
+    0 0 0 8px var(--gold-soft),
+    0 22px 44px rgba(84, 45, 53, 0.14);
+}
+.banner-controls {
+  color: var(--soft-ink);
+}
+.banner-nav > button,
+.banner-meta button {
+  border-color: var(--line);
+  color: var(--burgundy);
+}
+.banner-nav > button:hover,
+.banner-meta button:hover {
+  background: rgba(84, 45, 53, 0.06);
+  border-color: var(--gold);
+}
+.banner-dots button {
+  background: rgba(84, 45, 53, 0.18);
+}
+.banner-dots button:hover {
+  background: rgba(84, 45, 53, 0.35);
+}
+.banner-dots button.active {
+  background: rgba(84, 45, 53, 0.2);
+}
+.banner-title {
+  color: var(--burgundy);
+}
+.banner-bell .hanging-bell-label {
+  color: var(--burgundy);
+  text-shadow: 0 1px 4px rgba(251, 248, 242, 0.9);
+}
+
+/* Ritual ticker */
+.temple-ticker {
+  background: var(--ivory);
+  border-color: var(--line);
+  color: var(--burgundy);
+}
+
+/* 02 · Daily devotion */
+.pooja-section {
+  background: var(--sage);
+  color: var(--ink);
+}
+.pooja-copy h2 {
+  color: var(--olive);
+}
+.pooja-copy > p:not(.kicker) {
+  color: var(--soft-ink);
+}
+.pooja-copy .text-link {
+  color: var(--olive);
+}
+.pooja-copy::before {
+  opacity: 0.08;
+}
+.pooja-stat span {
+  color: var(--soft-ink);
+}
+
+/* Follow the petals + shop "enquire" banner */
+.social-section,
+.shop-enquire-banner {
+  background: var(--blush);
+  color: var(--ink);
+}
+.social-section::before,
+.shop-enquire-banner::before {
+  opacity: 0.06;
+}
+.social-top h2,
+.shop-enquire-banner h2 {
+  color: var(--burgundy);
+}
+.social-top .kicker {
+  color: var(--gold);
+}
+.social-top .text-link {
+  color: var(--burgundy);
+}
+.social-tile {
+  box-shadow: 0 10px 24px rgba(84, 45, 53, 0.1);
+}
+.shop-enquire-banner .button-ivory {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.shop-enquire-banner .button-ivory:hover {
+  background: var(--olive);
+}
+
+/* Enquiry page side card */
+.enquiry-aside-card {
+  background: var(--sage);
+  color: var(--ink);
+}
+.enquiry-aside-card .kicker {
+  color: var(--gold);
+}
+.enquiry-aside-card > p:not(.kicker) {
+  color: var(--soft-ink);
+}
+.enquiry-aside-card h2,
+.enquiry-aside-card h3 {
+  color: var(--olive);
+}
+.enquiry-aside-card .button {
+  background: var(--olive);
+  color: var(--ivory);
+}
+.enquiry-aside-card .button:hover {
+  background: var(--burgundy);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.footer-brand > p,
+.footer-links > div > a,
+.footer-contact > div a,
+.footer-contact > div p {
+  color: var(--soft-ink);
+}
+.footer-links > div > a:hover,
+.footer-contact > div a:hover,
+.footer-legal a:hover {
+  color: var(--burgundy);
+}
+.footer-contact > div span {
+  color: rgba(37, 35, 31, 0.5);
+}
+.footer-enquire {
+  color: var(--burgundy);
+}
+.footer-enquire:hover {
+  color: var(--gold);
+}
+.footer-social a {
+  border-color: var(--line);
+  color: var(--burgundy);
+}
+.footer-social a:hover {
+  color: var(--ivory);
+}
+.footer-bottom {
+  border-top-color: var(--line);
+  color: var(--soft-ink);
+}
+/* Gopuram skyline above the footer: gold line drawing on the light ground */
+.sky-wall,
+.sky-tower {
+  fill: rgba(181, 139, 85, 0.08);
+  stroke: rgba(181, 139, 85, 0.5);
+}
+.sky-door {
+  fill: rgba(84, 45, 53, 0.12);
+  stroke: rgba(181, 139, 85, 0.5);
+}
+.sky-pillar {
+  fill: rgba(181, 139, 85, 0.22);
+}
+
+/* Softer decorative patterns everywhere — less visual noise */
+.intro-section::before,
+.shop-intro::before,
+.festival-hero::before,
+.cart-heading::before,
+.enquiry-heading::before,
+.info-hero::before,
+.not-found::before {
+  opacity: 0.08;
+}
+.temple-frieze {
+  opacity: 0.35;
+}
+
+/* =========================================================================
+   LOGO — larger in the header and footer
+   ========================================================================= */
+:root {
+  --header-h: 88px;
+}
+.brand-mark img {
+  height: 66px;
+  width: 250px;
+}
+.brand-mark-light img {
+  height: 76px;
+  width: 290px;
+}
+@media (max-width: 900px) {
+  :root {
+    --header-h: 72px;
+  }
+  .brand-mark img {
+    height: 52px;
+    width: 190px;
+  }
+  .brand-mark-light img {
+    height: 64px;
+    width: 240px;
+  }
+}
+@media (max-width: 400px) {
+  .brand-mark img {
+    height: 46px;
+    width: 160px;
+  }
+}
+
+/* =========================================================================
+   VISIT US SOON IN COLUMBUS — highlighted homepage section
+   ========================================================================= */
+.columbus-section {
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(181, 139, 85, 0.14), transparent 55%),
+    var(--ivory);
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+.columbus-card {
+  align-items: center;
+  background: linear-gradient(135deg, #fffdf9 0%, var(--blush) 100%);
+  border: 1px solid var(--gold-soft);
+  box-shadow:
+    0 0 0 6px var(--ivory),
+    0 0 0 7px var(--gold-soft),
+    0 26px 60px rgba(84, 45, 53, 0.1);
+  display: grid;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  padding: clamp(36px, 5vw, 64px);
+  position: relative;
+}
+.columbus-corner {
+  border-color: var(--gold);
+  border-style: solid;
+  height: 22px;
+  position: absolute;
+  width: 22px;
+}
+.columbus-corner.tl { border-width: 2px 0 0 2px; left: 12px; top: 12px; }
+.columbus-corner.tr { border-width: 2px 2px 0 0; right: 12px; top: 12px; }
+.columbus-corner.bl { border-width: 0 0 2px 2px; bottom: 12px; left: 12px; }
+.columbus-corner.br { border-width: 0 2px 2px 0; bottom: 12px; right: 12px; }
+.columbus-badge {
+  align-items: center;
+  background: var(--burgundy);
+  border-radius: 999px;
+  color: var(--ivory);
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  gap: 9px;
+  letter-spacing: 0.14em;
+  margin: 0 0 22px;
+  padding: 8px 14px 8px 12px;
+  text-transform: uppercase;
+}
+.columbus-badge i {
+  animation: columbus-pulse 1.8s ease-out infinite;
+  background: #e9c27c;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+@keyframes columbus-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(233, 194, 124, 0.7); }
+  100% { box-shadow: 0 0 0 9px rgba(233, 194, 124, 0); }
+}
+.columbus-copy h2 {
+  font-size: clamp(34px, 3.8vw, 54px);
+  margin: 0 0 18px;
+}
+.columbus-copy h2 em {
+  color: var(--gold);
+}
+.columbus-copy > p:not(.columbus-badge) {
+  color: var(--soft-ink);
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0 0 28px;
+  max-width: 470px;
+}
+.columbus-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.columbus-actions .text-link {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+}
+.columbus-map {
+  position: relative;
+}
+.columbus-diyas {
+  justify-content: flex-end;
+  margin: 0 0 14px;
+}
+.columbus-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+/* dotted route line joining the three locations */
+.columbus-stops::before {
+  border-left: 2px dotted var(--gold-soft);
+  bottom: 34px;
+  content: '';
+  left: 21px;
+  position: absolute;
+  top: 34px;
+}
+.columbus-stops li {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  margin-bottom: 12px;
+  padding: 14px 18px 14px 0;
+  position: relative;
+}
+.columbus-stops li:last-child {
+  margin-bottom: 0;
+}
+.columbus-pin {
+  align-items: center;
+  background: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  color: var(--gold);
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  justify-self: center;
+  position: relative;
+  width: 30px;
+}
+.columbus-stops strong {
+  color: var(--burgundy);
+  display: block;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.columbus-stops strong span {
+  color: var(--soft-ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.columbus-stops small {
+  color: var(--soft-ink);
+  display: block;
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+.columbus-stops em {
+  color: var(--olive);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.columbus-stops li.is-next {
+  background: var(--ivory);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(84, 45, 53, 0.12);
+  padding-block: 20px;
+  transform: translateX(-10px);
+}
+.columbus-stops li.is-next .columbus-pin {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+  height: 36px;
+  width: 36px;
+}
+.columbus-stops li.is-next strong {
+  font-size: 24px;
+}
+.columbus-stops li.is-next em {
+  background: var(--gold);
+  border-radius: 999px;
+  color: #fff;
+  padding: 6px 10px;
+}
+@media (max-width: 900px) {
+  .columbus-card {
+    gap: 36px;
+    grid-template-columns: 1fr;
+  }
+  .columbus-stops li.is-next {
+    transform: none;
+  }
+}
+@media (max-width: 480px) {
+  .columbus-card {
+    box-shadow:
+      0 0 0 4px var(--ivory),
+      0 0 0 5px var(--gold-soft),
+      0 18px 40px rgba(84, 45, 53, 0.1);
+    padding: 34px 22px;
+  }
+  .columbus-stops li {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding-right: 14px;
+  }
+  .columbus-stops em {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .columbus-stops::before {
+    left: 18px;
+  }
+  .columbus-stops li.is-next strong {
+    font-size: 21px;
+  }
+  .columbus-actions .button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .columbus-badge i {
+    animation: none;
+  }
+}
+.footer-brand > p {
+  color: var(--burgundy);
+}
+.enquiry-aside-card::before,
+.cart-summary::before {
+  opacity: 0.06;
 }

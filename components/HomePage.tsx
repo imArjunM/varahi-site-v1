@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ColumbusSection } from './ColumbusSection';
 import { InstagramIcon } from './icons';
 import { ProductGrid } from './ProductGrid';
 import { DiyaRow, HangingBell, KolamDivider, Lotus } from './temple';
@@ -344,6 +345,8 @@ export function HomePage({ hero }: { hero?: React.ReactNode } = {}) {
           </span>
         </div>
       </section>
+
+      <ColumbusSection />
 
       <section className='festival-section' id='festivals'>
         {/* <KolamDivider className='section-kolam' /> */}

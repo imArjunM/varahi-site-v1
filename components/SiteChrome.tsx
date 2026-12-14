@@ -10,9 +10,9 @@ export function Announcement() {
       <span className="announcement-center">
         Serving customers across the USA <i>·</i> Wholesale available
       </span>
-      <a href="#contact">
+      <Link href="/#columbus">
         Visit us soon in Columbus <ArrowRight size={13} />
-      </a>
+      </Link>
     </div>
   );
 }
